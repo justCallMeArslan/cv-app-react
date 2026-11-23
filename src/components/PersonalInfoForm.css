@@ -10,3 +10,9 @@
     width: 100%;
     box-sizing: border-box;
 }
+
+@media print {
+    .input-group {
+        display: none;
+    }
+}
