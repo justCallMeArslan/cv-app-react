@@ -38,7 +38,7 @@ export default function PersonalInfoForm() {
     return (
         <div className="personal-info-div">
 
-            <section class="print-group" aria-labelledby="persoanl-info-heading">
+            <section className="print-group" aria-labelledby="persoanl-info-heading">
                 <header>
                     <h1>{fullName}</h1>
                     <p> Email: {personalInfo.email}</p>
@@ -47,7 +47,7 @@ export default function PersonalInfoForm() {
                 </header>
             </section>
 
-            <div className="input-group">
+            <section className="input-group">
                 <label htmlFor="firstName">First name:</label>
                 <Input
                     className="input-field"
@@ -92,7 +92,7 @@ export default function PersonalInfoForm() {
                     value={personalInfo.linkedIn}
                     onChange={handlePersonalInfo}
                 />
-            </div>
+            </section>
 
         </div>
     )

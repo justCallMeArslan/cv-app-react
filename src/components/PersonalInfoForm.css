@@ -11,8 +11,4 @@
     box-sizing: border-box;
 }
 
-@media print {
-    .input-group {
-        display: none;
-    }
-}
+/* media shoujld print inputed data , without showing it in the constructor menu */
