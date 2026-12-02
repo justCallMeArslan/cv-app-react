@@ -1,5 +1,5 @@
-import ImageAction from "./components/ImageAction";
-import PersonalInfoForm from "./components/PersonalInfoForm";
+import ImageAction from "./components/actions/ImageAction";
+import PersonalInfoForm from "./components/header/PersonalInfoForm";
 
 export default function App() {
     return (
