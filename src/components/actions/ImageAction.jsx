@@ -1,5 +1,5 @@
 import { useState } from "react"
-import ImageUpload from "../utils/ImageUpload";
+import ImageUpload from "../uploader/ImageUpload";
 import "./ImageAction.css";
 
 export default function ImageAction() {

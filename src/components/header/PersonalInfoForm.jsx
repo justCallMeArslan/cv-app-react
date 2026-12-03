@@ -16,7 +16,8 @@ function Input({ className, name, type, value, onChange }) {
     )
 }
 
-export default function PersonalInfoForm() {
+export default function PersonalInfoForm({ isPreview }) {
+
 
     const [personalInfo, setPersonalInfo] = useState({
         firstName: "",
@@ -35,9 +36,8 @@ export default function PersonalInfoForm() {
     }
 
 
-    return (
-        <div className="personal-info-div">
-
+    if (isPreview) {
+        return (
             <section className="print-group" aria-labelledby="persoanl-info-heading">
                 <header>
                     <h1>{fullName}</h1>
@@ -46,7 +46,12 @@ export default function PersonalInfoForm() {
                     <p> LinkedIn: {personalInfo.linkedIn}</p>
                 </header>
             </section>
+        )
+    }
 
+
+    return (
+        <div className="personal-info-div">
             <section className="input-group">
                 <label htmlFor="firstName">First name:</label>
                 <Input
