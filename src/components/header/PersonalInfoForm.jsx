@@ -1,6 +1,4 @@
-import { useState } from "react";
 import "./PersonalInfoForm.css"
-
 
 
 function Input({ className, name, type, value, onChange }) {
@@ -16,16 +14,8 @@ function Input({ className, name, type, value, onChange }) {
     )
 }
 
-export default function PersonalInfoForm({ isPreview }) {
+export default function PersonalInfoForm({ personalInfo, setPersonalInfo, isPreview }) {
 
-
-    const [personalInfo, setPersonalInfo] = useState({
-        firstName: "",
-        lastName: "",
-        email: "",
-        phone: "",
-        linkedIn: ""
-    });
     const fullName = personalInfo.firstName + " " + personalInfo.lastName;
 
     function handlePersonalInfo(e) {

@@ -1,9 +1,11 @@
 import PersonalInfoForm from "./header/PersonalInfoForm";
 
-export default function Preview() {
+export default function Preview({ personalInfo }) {
     return (
         <article className="preview">
-            <PersonalInfoForm isPreview={true} />
+            <PersonalInfoForm
+                personalInfo={personalInfo}
+                isPreview={true} />
         </article>
     )
 }

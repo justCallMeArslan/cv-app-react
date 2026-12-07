@@ -1,13 +1,9 @@
 import { useState } from "react";
-import ImageAction from "./components/actions/ImageAction";
-import PersonalInfoForm from "./components/header/PersonalInfoForm";
-import Preview from "./components/Preview";
+import CVBuilder from "./components/CVBuilder";
 
 export default function App() {
     const [isPreview, setIsPreview] = useState(false);
 
-
-    
 
     return (
         <div>
@@ -16,12 +12,7 @@ export default function App() {
                 {isPreview ? "Edit CV" : "Preview CV"}
             </button>
 
-            {isPreview ? (
-                <Preview />
-            ) : (<>
-                <ImageAction />
-                <PersonalInfoForm />
-            </>)}
+            <CVBuilder isPreview={isPreview} />
         </div>
     );
 }
