@@ -2,7 +2,7 @@ import { useState } from "react"
 import ImageUpload from "../uploader/ImageUpload";
 import "./ImageAction.css";
 
-export default function ImageAction() {
+export default function ImageAction({ image, setImage }) {
 
     const [isPhoto, setIsPhoto] = useState(null);
     const [photoFormat, setPhotoFormat] = useState(null);
@@ -94,7 +94,12 @@ export default function ImageAction() {
             )}
 
             {isPhoto === true && photoFormat !== null && ( // render with selected format
-                <ImageUpload photoFormat={photoFormat} />)}
+                <ImageUpload
+                    photoFormat={photoFormat}
+                    image={image}
+                    setImage={setImage}
+                />
+            )}
         </div>
     )
 }

@@ -1,6 +1,6 @@
 import PersonalInfoForm from "./header/PersonalInfoForm";
 
-export default function Preview({ personalInfo }) {
+export default function Preview({ personalInfo}) {
     return (
         <article className="preview">
             <PersonalInfoForm

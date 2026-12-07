@@ -1,10 +1,9 @@
-import { useState } from "react";
 import "./ImageUpload.css"
 
-export default function ImageUpload({ photoFormat }) {
-    const [image, setImage] = useState(null);
+export default function ImageUpload({ photoFormat, image, setImage }) {
 
-    function hnadleImageChange(e) {
+
+    function handleImageChange(e) {
         const file = e.target.files?.[0];
         e.target.value = ""; // allows to reselect the same file again, reseting value
 
@@ -45,7 +44,7 @@ export default function ImageUpload({ photoFormat }) {
                 <input
                     type="file"
                     accept="image/*"
-                    onChange={hnadleImageChange}
+                    onChange={handleImageChange}
                     hidden
                 />
             </label>
