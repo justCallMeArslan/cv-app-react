@@ -2,7 +2,7 @@ import { useState } from "react"
 import ImageUpload from "../uploader/ImageUpload";
 import "./ImageAction.css";
 
-export default function ImageAction({ image, setImage }) {
+export default function ImageAction({ image, setImage, isPreview }) {
 
     const [isPhoto, setIsPhoto] = useState(null);
     const [photoFormat, setPhotoFormat] = useState(null);
@@ -98,6 +98,7 @@ export default function ImageAction({ image, setImage }) {
                     photoFormat={photoFormat}
                     image={image}
                     setImage={setImage}
+                    isPreview={isPreview}
                 />
             )}
         </div>

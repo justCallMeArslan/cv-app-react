@@ -1,6 +1,6 @@
 import "./ImageUpload.css"
 
-export default function ImageUpload({ photoFormat, image, setImage }) {
+export default function ImageUpload({ photoFormat, image, setImage, isPreview }) {
 
 
     function handleImageChange(e) {
@@ -41,15 +41,18 @@ export default function ImageUpload({ photoFormat, image, setImage }) {
                     </span>
                 )}
 
-                <input
-                    type="file"
-                    accept="image/*"
-                    onChange={handleImageChange}
-                    hidden
-                />
+                {!isPreview && (
+                    <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleImageChange}
+                        hidden
+                    />
+                )}
+
             </label>
 
-            {image && (
+            {!isPreview && image && (
                 <div className="actions">
                     <span>
                         Click on the image to pick another one.
