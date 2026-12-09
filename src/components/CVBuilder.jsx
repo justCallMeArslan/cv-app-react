@@ -2,6 +2,7 @@ import { useState } from "react";
 import PersonalInfoForm from "./header/PersonalInfoForm";
 import Preview from "./Preview";
 import ImageAction from "./actions/ImageAction";
+import Summary from "./main-section/Summary";
 
 
 export default function CVBuilder({ isPreview }) {
@@ -14,6 +15,7 @@ export default function CVBuilder({ isPreview }) {
     });
 
     const [image, setImage] = useState(null);
+    const [summary, setSummary] = useState("");
 
 
     return (
@@ -29,13 +31,17 @@ export default function CVBuilder({ isPreview }) {
             {isPreview ?
                 (<Preview
                     personalInfo={personalInfo}
-                    image={image}
+                    summary={summary}
                 />
                 ) : (
                     <>
                         <PersonalInfoForm
                             personalInfo={personalInfo}
                             setPersonalInfo={setPersonalInfo}
+                        />
+                        <Summary
+                            summary={summary}
+                            setSummary={setSummary}
                         />
                     </>
                 )
