@@ -42,6 +42,7 @@ export default function PersonalInfoForm({ personalInfo, setPersonalInfo, isPrev
 
     return (
         <div className="personal-info-div">
+            <h2>Personal Information</h2>
             <section className="input-group">
                 <label htmlFor="firstName">First name:</label>
                 <Input
