@@ -28,7 +28,7 @@ export default function PersonalInfoForm({ personalInfo, setPersonalInfo, isPrev
 
     if (isPreview) {
         return (
-            <section className="print-group" aria-labelledby="persoanl-info-heading">
+            <section className="print-group" aria-labelledby="personal-info-heading">
                 <header>
                     <h1>{fullName}</h1>
                     <p> Email: {personalInfo.email}</p>
