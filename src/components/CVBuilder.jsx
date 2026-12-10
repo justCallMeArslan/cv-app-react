@@ -21,7 +21,6 @@ export default function CVBuilder({ isPreview }) {
     return (
 
         <div>
-
             <ImageAction
                 image={image}
                 setImage={setImage}
