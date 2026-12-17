@@ -16,7 +16,7 @@ export default function List() {
 
     const [input, setInput] = useState("");
 
-    function handleInputChnage(e) {
+    function handleInputChange(e) {
         setInput(e.target.value)
     }
     function handleInputRemoval(e) {
@@ -29,7 +29,7 @@ export default function List() {
                 className="input-group"
                 type="text"
                 value={input}
-                onChange={handleInputChnage}
+                onChange={handleInputChange}
             />
         </li>
     }
@@ -45,3 +45,6 @@ export default function List() {
         </ul>
     )
 }
+
+
+// modal or keep it as div?!
