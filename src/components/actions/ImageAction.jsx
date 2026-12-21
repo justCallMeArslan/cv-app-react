@@ -94,12 +94,14 @@ export default function ImageAction({ image, setImage, isPreview }) {
             )}
 
             {isPhoto === true && photoFormat !== null && ( // render with selected format
-                <ImageUpload
-                    photoFormat={photoFormat}
-                    image={image}
-                    setImage={setImage}
-                    isPreview={isPreview}
-                />
+                (image || !isPreview) && ( // checks for if no image and no preview mode
+                    <ImageUpload
+                        photoFormat={photoFormat}
+                        image={image}
+                        setImage={setImage}
+                        isPreview={isPreview}
+                    />
+                )
             )}
         </div>
     )

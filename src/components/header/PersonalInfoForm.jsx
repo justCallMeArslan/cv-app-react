@@ -84,7 +84,7 @@ export default function PersonalInfoForm({ personalInfo, setPersonalInfo, isPrev
                 <Input
                     className="input-field"
                     name="linkedIn"
-                    type="text"
+                    type="url"
                     value={personalInfo.linkedIn}
                     onChange={handlePersonalInfo}
                 />
