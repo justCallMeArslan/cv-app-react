@@ -3,6 +3,7 @@ import PersonalInfoForm from "./header/PersonalInfoForm";
 import Preview from "./Preview";
 import ImageAction from "./actions/ImageAction";
 import Summary from "./main-section/Summary";
+import Experience from "./main-section/WorkExp";
 
 
 export default function CVBuilder({ isPreview }) {
@@ -16,6 +17,7 @@ export default function CVBuilder({ isPreview }) {
 
     const [image, setImage] = useState(null);
     const [summary, setSummary] = useState("");
+    const [workExperience, setWorkExperience] = useState([]);
 
 
     return (
@@ -31,6 +33,7 @@ export default function CVBuilder({ isPreview }) {
                 (<Preview
                     personalInfo={personalInfo}
                     summary={summary}
+                    workExperience={workExperience}
                 />
                 ) : (
                     <>
@@ -41,6 +44,10 @@ export default function CVBuilder({ isPreview }) {
                         <Summary
                             summary={summary}
                             setSummary={setSummary}
+                        />
+                        <Experience
+                            workExperience={workExperience}
+                            setWorkExperience={setWorkExperience}
                         />
                     </>
                 )
