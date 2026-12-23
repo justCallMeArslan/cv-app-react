@@ -3,6 +3,7 @@
     flex-direction: column;
     gap: 4.5px;
     width: 300px;
+    margin-left: 10px;
 }
 
 .input-field {
@@ -10,3 +11,18 @@
     width: 100%;
     box-sizing: border-box;
 }
+
+.checkbox-input {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    max-height: 26px;
+    max-width: 218px;
+
+}
+
+.checkbox-input input {
+    max-width: fit-content;
+    height: 24px;
+}
+

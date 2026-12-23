@@ -44,12 +44,19 @@ export default function Experience({
     }
 
     function handleExperienceChange(e, experienceId) {
+        let name = e.target.name;
+        let value = e.target.value;
+
+        if (e.target.type === "checkbox") {
+            value = e.target.checked
+        }
+
         setWorkExperience(prev =>
             prev.map(experience =>
                 experience.id === experienceId ?
                     {
                         ...experience,
-                        [e.target.name]: e.target.value
+                        [name]: value
                     } :
                     experience
             )
@@ -59,6 +66,7 @@ export default function Experience({
     return (
         <div>
             <h2>Work experience</h2>
+            <p>Start with the most recent experience</p>
             <button type="button" onClick={addNewExperience}>
                 Add work experience
             </button>
@@ -104,20 +112,38 @@ export default function Experience({
                     <Input
                         id={`${experience.id}-startDate`}
                         className="input-field"
-                        type="text"
+                        type="date"
                         name="startDate"
                         value={experience.startDate}
                         onChange={(e) => handleExperienceChange(e, experience.id)}
                     />
+
+
+                    <div className="checkbox-input">
+                        <label htmlFor={`${experience.id}-isCurrent`}>Is it your current job?:</label>
+                        <Input
+                            id={`${experience.id}-isCurrent`}
+                            className="input-field"
+                            type="checkbox"
+                            name="isCurrent"
+                            checked={experience.isCurrent}
+                            onChange={(e) => handleExperienceChange(e, experience.id)}
+                        />
+                    </div>
+
+
+
                     <label htmlFor="endDate">End date:</label>
                     <Input
                         id={`${experience.id}-endDate`}
                         className="input-field"
-                        type="text"
+                        type="date"
                         name="endDate"
                         value={experience.endDate}
                         onChange={(e) => handleExperienceChange(e, experience.id)}
                     />
+
+
                     <label htmlFor="description"> Description:</label>
                     <Input
                         id={`${experience.id}-description`}
