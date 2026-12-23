@@ -20,7 +20,7 @@ function Input({ id, className, type, name, value, checked, onChange }) {
 export default function Experience({
     workExperience, setWorkExperience, isPreview }) {
 
-    const [colapsedId, setCollapsedId] = useState(null);
+    const [collapsedId, setCollapsedId] = useState(null);
 
     function createExperience() {
         return {
@@ -63,6 +63,17 @@ export default function Experience({
         )
     }
 
+    function toggleExperience(experienceId) {
+        collapsedId === experienceId
+            ? setCollapsedId(null)  // it will make collapse  by setting collapsedId to null
+            : setCollapsedId(experienceId)
+
+    }
+
+    function handleRemoveExperience(experienceId) {
+        setWorkExperience(prev => (prev.filter(experience => experience.id !== experienceId)))
+    }
+
     return (
         <div>
             <h2>Work experience</h2>
@@ -72,87 +83,98 @@ export default function Experience({
             </button>
             {workExperience.map(experience => (
                 <section key={experience.id} className="input-group">
-                    <label htmlFor="title">Job title:</label>
-                    <Input
-                        id={`${experience.id}-title`}
-                        className="input-field"
-                        type="text"
-                        name="title"
-                        value={experience.title}
-                        onChange={(e) => handleExperienceChange(e, experience.id)}
-                    />
-                    <label htmlFor="company">Company name:</label>
-                    <Input
-                        id={`${experience.id}-company`}
-                        className="input-field"
-                        type="text"
-                        name="company"
-                        value={experience.company}
-                        onChange={(e) => handleExperienceChange(e, experience.id)}
-                    />
-                    <label htmlFor="city">City:</label>
-                    <Input
-                        id={`${experience.id}-city`}
-                        className="input-field"
-                        type="text"
-                        name="city"
-                        value={experience.city}
-                        onChange={(e) => handleExperienceChange(e, experience.id)}
-                    />
-                    <label htmlFor="country">Country:</label>
-                    <Input
-                        id={`${experience.id}-country`}
-                        className="input-field"
-                        type="text"
-                        name="country"
-                        value={experience.country}
-                        onChange={(e) => handleExperienceChange(e, experience.id)}
-                    />
-                    <label htmlFor="startDate">Start date:</label>
-                    <Input
-                        id={`${experience.id}-startDate`}
-                        className="input-field"
-                        type="date"
-                        name="startDate"
-                        value={experience.startDate}
-                        onChange={(e) => handleExperienceChange(e, experience.id)}
-                    />
-
-
-                    <div className="checkbox-input">
-                        <label htmlFor={`${experience.id}-isCurrent`}>Is it your current job?:</label>
-                        <Input
-                            id={`${experience.id}-isCurrent`}
-                            className="input-field"
-                            type="checkbox"
-                            name="isCurrent"
-                            checked={experience.isCurrent}
-                            onChange={(e) => handleExperienceChange(e, experience.id)}
-                        />
+                    <div onClick={() => toggleExperience(experience.id)}>
+                        {experience.title || "New experience"}
                     </div>
+                    <button type="button" onClick={() => handleRemoveExperience(experience.id)}> Remove </button>
 
+                    {collapsedId === experience.id && (
+                        <div className="input-group">
+                            <label htmlFor={`${experience.id}-title`}>Job title:</label>
+                            <Input
+                                id={`${experience.id}-title`}
+                                className="input-field"
+                                type="text"
+                                name="title"
+                                value={experience.title}
+                                onChange={(e) => handleExperienceChange(e, experience.id)}
+                            />
+                            <label htmlFor={`${experience.id}-company`}>Company name:</label>
+                            <Input
+                                id={`${experience.id}-company`}
+                                className="input-field"
+                                type="text"
+                                name="company"
+                                value={experience.company}
+                                onChange={(e) => handleExperienceChange(e, experience.id)}
+                            />
+                            <label htmlFor={`${experience.id}-city`}>City:</label>
+                            <Input
+                                id={`${experience.id}-city`}
+                                className="input-field"
+                                type="text"
+                                name="city"
+                                value={experience.city}
+                                onChange={(e) => handleExperienceChange(e, experience.id)}
+                            />
+                            <label htmlFor={`${experience.id}-country`}>Country:</label>
+                            <Input
+                                id={`${experience.id}-country`}
+                                className="input-field"
+                                type="text"
+                                name="country"
+                                value={experience.country}
+                                onChange={(e) => handleExperienceChange(e, experience.id)}
+                            />
+                            <label htmlFor={`${experience.id}-startDate`}>Start date:</label>
+                            <Input
+                                id={`${experience.id}-startDate`}
+                                className="input-field"
+                                type="date"
+                                name="startDate"
+                                value={experience.startDate}
+                                onChange={(e) => handleExperienceChange(e, experience.id)}
+                            />
+                            <div className="checkbox-input">
+                                <label htmlFor={`${experience.id}-isCurrent`}>Is it your current job?:</label>
+                                <Input
+                                    id={`${experience.id}-isCurrent`}
+                                    className="input-field"
+                                    type="checkbox"
+                                    name="isCurrent"
+                                    checked={experience.isCurrent}
+                                    onChange={(e) => handleExperienceChange(e, experience.id)}
+                                />
+                            </div>
 
+                            {!experience.isCurrent && (
+                                <div className="end-date">
+                                    <label htmlFor={`${experience.id}-endDate`}>End date:</label>
+                                    <Input
+                                        id={`${experience.id}-endDate`}
+                                        className="input-field"
+                                        type="date"
+                                        name="endDate"
+                                        value={experience.endDate}
+                                        onChange={(e) => handleExperienceChange(e, experience.id)}
+                                    />
+                                </div>
+                            )}
 
-                    <label htmlFor="endDate">End date:</label>
-                    <Input
-                        id={`${experience.id}-endDate`}
-                        className="input-field"
-                        type="date"
-                        name="endDate"
-                        value={experience.endDate}
-                        onChange={(e) => handleExperienceChange(e, experience.id)}
-                    />
+                            <label htmlFor={`${experience.id}-description`}> Description:</label>
+                            <textarea
+                                id={`${experience.id}-description`}
+                                className="input-field"
+                                name="description"
+                                value={experience.description}
+                                onChange={(e) => handleExperienceChange(e, experience.id)}
+                                rows={5}
+                                placeholder="Describe your achievements and responsibilities. 
+                                Type each on a new line."
+                            />
+                        </div>
+                    )}
 
-
-                    <label htmlFor="description"> Description:</label>
-                    <Input
-                        id={`${experience.id}-description`}
-                        className="input-field"
-                        type="text"
-                        name="description"
-                        value={experience.description}
-                        onChange={(e) => handleExperienceChange(e, experience.id)}
-                    />
                 </section>
             ))}
 
