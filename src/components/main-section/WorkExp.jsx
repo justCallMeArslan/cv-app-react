@@ -63,13 +63,68 @@ export default function Experience({
                 Add work experience
             </button>
             {workExperience.map(experience => (
-                <section key={experience.id}>
+                <section key={experience.id} className="input-group">
+                    <label htmlFor="title">Job title:</label>
                     <Input
                         id={`${experience.id}-title`}
                         className="input-field"
                         type="text"
                         name="title"
                         value={experience.title}
+                        onChange={(e) => handleExperienceChange(e, experience.id)}
+                    />
+                    <label htmlFor="company">Company name:</label>
+                    <Input
+                        id={`${experience.id}-company`}
+                        className="input-field"
+                        type="text"
+                        name="company"
+                        value={experience.company}
+                        onChange={(e) => handleExperienceChange(e, experience.id)}
+                    />
+                    <label htmlFor="city">City:</label>
+                    <Input
+                        id={`${experience.id}-city`}
+                        className="input-field"
+                        type="text"
+                        name="city"
+                        value={experience.city}
+                        onChange={(e) => handleExperienceChange(e, experience.id)}
+                    />
+                    <label htmlFor="country">Country:</label>
+                    <Input
+                        id={`${experience.id}-country`}
+                        className="input-field"
+                        type="text"
+                        name="country"
+                        value={experience.country}
+                        onChange={(e) => handleExperienceChange(e, experience.id)}
+                    />
+                    <label htmlFor="startDate">Start date:</label>
+                    <Input
+                        id={`${experience.id}-startDate`}
+                        className="input-field"
+                        type="text"
+                        name="startDate"
+                        value={experience.startDate}
+                        onChange={(e) => handleExperienceChange(e, experience.id)}
+                    />
+                    <label htmlFor="endDate">End date:</label>
+                    <Input
+                        id={`${experience.id}-endDate`}
+                        className="input-field"
+                        type="text"
+                        name="endDate"
+                        value={experience.endDate}
+                        onChange={(e) => handleExperienceChange(e, experience.id)}
+                    />
+                    <label htmlFor="description"> Description:</label>
+                    <Input
+                        id={`${experience.id}-description`}
+                        className="input-field"
+                        type="text"
+                        name="description"
+                        value={experience.description}
                         onChange={(e) => handleExperienceChange(e, experience.id)}
                     />
                 </section>
