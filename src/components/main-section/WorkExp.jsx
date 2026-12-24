@@ -1,4 +1,5 @@
 import { useState } from "react";
+import formatDate from "../utils/formatDate";
 import "./WorkExp.css"
 
 
@@ -72,6 +73,28 @@ export default function Experience({
 
     function handleRemoveExperience(experienceId) {
         setWorkExperience(prev => (prev.filter(experience => experience.id !== experienceId)))
+    }
+
+
+
+    if (isPreview) {
+        return (
+            <section>
+                <h2>Work Experience</h2>
+                {workExperience.map(experience => (
+                    <h3 key={experience.id}>{`
+                        ${experience.title} at 
+                        ${experience.company}, 
+                        ${experience.city}, 
+                        ${experience.country} — 
+                        ${formatDate(experience.startDate)} - 
+                        ${experience.isCurrent ?
+                            "Present" :
+                            formatDate(experience.endDate)}`}
+                    </h3>
+                ))}
+            </section>
+        )
     }
 
     return (
@@ -171,8 +194,7 @@ export default function Experience({
                                 value={experience.description}
                                 onChange={(e) => handleExperienceChange(e, experience.id)}
                                 rows={5}
-                                placeholder="Describe your achievements and responsibilities. 
-                                Type each on a new line."
+                                placeholder={"Describe your achievements\nand responsibilities.\nType each on a new line."}
                             />
                         </div>
                     )}
