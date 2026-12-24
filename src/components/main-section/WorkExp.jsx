@@ -83,13 +83,15 @@ export default function Experience({
             </button>
             {workExperience.map(experience => (
                 <section key={experience.id} className="input-group">
-                    <div onClick={() => toggleExperience(experience.id)}>
-                        {experience.title || "New experience"}
+                    <div className="experience-expandable">
+                        <div onClick={() => toggleExperience(experience.id)}>
+                            {experience.title || "New experience"}
+                        </div>
+                        <button type="button" onClick={() => handleRemoveExperience(experience.id)}> Remove </button>
                     </div>
-                    <button type="button" onClick={() => handleRemoveExperience(experience.id)}> Remove </button>
 
                     {collapsedId === experience.id && (
-                        <div className="input-group">
+                        <div className="experience-input-group">
                             <label htmlFor={`${experience.id}-title`}>Job title:</label>
                             <Input
                                 id={`${experience.id}-title`}
@@ -164,7 +166,7 @@ export default function Experience({
                             <label htmlFor={`${experience.id}-description`}> Description:</label>
                             <textarea
                                 id={`${experience.id}-description`}
-                                className="input-field"
+                                className="input-field exp-description-field"
                                 name="description"
                                 value={experience.description}
                                 onChange={(e) => handleExperienceChange(e, experience.id)}
@@ -177,7 +179,6 @@ export default function Experience({
 
                 </section>
             ))}
-
         </div>
     )
 

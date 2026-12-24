@@ -1,34 +1,60 @@
 .input-group {
     display: flex;
     flex-direction: column;
-    gap: 4.5px;
+    gap: 12px;
     width: 300px;
-    margin-left: 10px;
+    box-sizing: border-box;
+    padding: 12px;
+    margin: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.experience-input-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    width: 100%;
+}
+
+.experience-input-group label {
+    display: block;
 }
 
 .input-field {
-    max-width: 220px;
     width: 100%;
+    max-width: 220px;
+    padding: 8px;
     box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 5px;
 }
 
 .checkbox-input {
     display: flex;
-    flex-direction: row;
+    align-items: center;
     justify-content: space-between;
-    max-height: 26px;
-    max-width: 218px;
-
+    width: 220px;
 }
 
 .checkbox-input input {
-    max-width: fit-content;
-    height: 24px;
+    width: auto;
+    height: 18px;
 }
 
 .end-date {
     display: flex;
     flex-direction: column;
-    gap: 4.5px;
-    width: 300px;
+    gap: 6px;
+}
+
+.experience-expandable{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;    
+}
+
+.exp-description-field {
+    margin-bottom: 20px;
 }
