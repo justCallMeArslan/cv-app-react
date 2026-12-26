@@ -49,12 +49,22 @@
     gap: 6px;
 }
 
-.experience-expandable{
+.experience-expandable {
     display: flex;
     flex-direction: row;
-    justify-content: space-between;    
+    justify-content: space-between;
 }
 
 .exp-description-field {
     margin-bottom: 20px;
+}
+
+.experience-expandable button:first-child {
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    padding: 0;
+    cursor: pointer;
 }

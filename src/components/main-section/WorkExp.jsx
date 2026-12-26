@@ -82,18 +82,30 @@ export default function Experience({
             <section>
                 <h2>Work Experience</h2>
                 {workExperience.map(experience => (
-                    <h3 key={experience.id}>{`
-                        ${experience.title} at 
-                        ${experience.company}, 
-                        ${experience.city}, 
-                        ${experience.country} — 
-                        ${formatDate(experience.startDate)} - 
-                        ${experience.isCurrent ?
-                            "Present" :
-                            formatDate(experience.endDate)}`}
-                    </h3>
+                    <div key={experience.id}>
+                        <h3>{`
+                            ${experience.title} at
+                            ${experience.company},
+                            ${experience.city},
+                            ${experience.country} —
+                            ${formatDate(experience.startDate)} -
+                            ${experience.isCurrent ?
+                                "Present" :
+                                formatDate(experience.endDate)}`}
+                        </h3>
+                        <ul>
+                            {experience.description
+                                .split("\n")
+                                .map(line => line.trim())
+                                .filter(line => line !== "")
+                                .map((line, index) => (
+                                    <li key={index}>{line}</li>
+                                ))}
+                        </ul>
+                    </div>
                 ))}
-            </section>
+
+            </section >
         )
     }
 
@@ -107,9 +119,9 @@ export default function Experience({
             {workExperience.map(experience => (
                 <section key={experience.id} className="input-group">
                     <div className="experience-expandable">
-                        <div onClick={() => toggleExperience(experience.id)}>
+                        <button type="button" onClick={() => toggleExperience(experience.id)}>
                             {experience.title || "New experience"}
-                        </div>
+                        </button>
                         <button type="button" onClick={() => handleRemoveExperience(experience.id)}> Remove </button>
                     </div>
 
@@ -196,7 +208,10 @@ export default function Experience({
                                 rows={5}
                                 placeholder={"Describe your achievements\nand responsibilities.\nType each on a new line."}
                             />
+
                         </div>
+
+
                     )}
 
                 </section>
