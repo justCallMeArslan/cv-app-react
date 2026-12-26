@@ -73,6 +73,10 @@ export default function Experience({
 
     function handleRemoveExperience(experienceId) {
         setWorkExperience(prev => (prev.filter(experience => experience.id !== experienceId)))
+
+        if (collapsedId === experienceId) {
+            setCollapsedId(null);
+        }
     }
 
 
